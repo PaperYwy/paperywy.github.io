@@ -2,7 +2,7 @@
 
 在浏览器里检测文章的 AI 率：逐句标出像 AI 写的地方，给出修改建议。
 
-网址：https://althussers.github.io/PaperYwy/
+网址：https://paperywy.github.io/
 
 - 纯静态网页，没有依赖，文章不离开浏览器
 - `rules.js` 是检测规则，`app.js` 管界面，`style.css` 管样式
