@@ -170,7 +170,7 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; font-weight: 600;
 .group dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
 .group dt { font-weight: 500; }
 .group dd { margin-top: 2px; font-size: .9375rem; line-height: 1.6; color: var(--label-2); }
-.notes dl { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; }
+.notes dl { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; }
 .notes dt { font-weight: 600; font-size: 1.125rem; }
 .notes dd { margin-top: 6px; color: var(--label-2); }
 
@@ -185,6 +185,7 @@ footer { width: min(1040px, 100% - 40px); margin: clamp(88px, 14vh, 144px) auto 
   .columns { grid-template-columns: 1fr; }
   .side { position: static; max-height: none; order: -1; }
   .group { grid-template-columns: 1fr; gap: 12px; }
+  .notes dl { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (max-width: 640px) {
   .score-card { grid-template-columns: 1fr; gap: 24px; }
