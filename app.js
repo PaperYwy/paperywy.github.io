@@ -1,7 +1,8 @@
 (function () {
   'use strict';
-  const { analyze, measure, RULES, SCALE_MAX } = window.PaperYwy;
+  const { analyze, measure, RULES } = window.PaperYwy;
   const $ = (id) => document.getElementById(id);
+  const TICK = 2;
   const MIN = 30;
   const MAX = 50000;
   const MAX_FILE = 20 * 1024 * 1024;
@@ -19,6 +20,8 @@
   let running = false;
   let focused = null;
   let step = 0;
+
+  const percent = (v) => (v ? v.toFixed(1) : '0');
 
   /* ---------- 输入 ---------- */
 
@@ -173,7 +176,7 @@
     section.classList.add('in');
 
     $('verdict').textContent = verdict(r);
-    $('scale').setAttribute('aria-label', 'AI 率 ' + r.score.toFixed(1) + '%，刻度从 0 到 ' + SCALE_MAX + '%');
+    $('scale').setAttribute('aria-label', 'AI 率 ' + percent(r.score) + '%');
     drawDoc(r);
     drawFinds(r);
     section.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
@@ -185,11 +188,11 @@
     const ticks = [...$('ticks').children];
     const needle = $('needle');
     const paint = (v) => {
-      $('num').textContent = v.toFixed(1);
-      ticks.forEach((t, i) => t.classList.toggle('on', v > 0 && i <= v));
+      $('num').textContent = percent(v);
+      ticks.forEach((t, i) => t.classList.toggle('on', v > 0 && i * TICK <= v));
     };
     const turn = ++step;
-    const place = 'translateX(' + (score / SCALE_MAX) * 100 + '%)';
+    const place = 'translateX(' + score + '%)';
     if (calm.matches) { needle.style.transform = place; return paint(score); }
     needle.style.transition = 'none';
     needle.style.transform = 'translateX(0)';
@@ -301,7 +304,7 @@
 
   /* ---------- 静态部分 ---------- */
 
-  for (let i = 0; i <= SCALE_MAX; i++) $('ticks').append(el('i'));
+  for (let i = 0; i <= 100; i += TICK) $('ticks').append(el('i'));
 
   const GROUPS = { 句子: '句子', 段落: '段落', 用词: '用词', 残留: '粘贴残留' };
   for (const key of Object.keys(GROUPS)) {

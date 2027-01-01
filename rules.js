@@ -4,8 +4,9 @@
 (function (root) {
   'use strict';
 
-  const SCALE_MAX = 30;
-  const SOFTNESS = 260;
+  const TOP = 20;
+  const SOFTNESS = 200;
+  const FLOOR = 8;
 
   /* ---------- 切分 ---------- */
 
@@ -257,14 +258,14 @@
     total *= 1 - 0.75 * looseness(text, m);
     findings.sort((a, b) => b.points - a.points);
 
-    const score = Math.round(SCALE_MAX * (1 - Math.exp(-total / SOFTNESS)) * 10) / 10;
+    const score = Math.round(TOP * (1 - Math.exp(-Math.max(0, total - FLOOR) / SOFTNESS)) * 10) / 10;
     const ranges = findings.flatMap((f) => f.hits);
     const flagged = sentences.filter((s) => ranges.some(([a, b]) => a < s.end && b > s.start)).length;
 
     return { text, score, findings, total, count: m.count, sentences: sentences.length, flagged };
   }
 
-  const api = { analyze, measure, RULES, SCALE_MAX };
+  const api = { analyze, measure, RULES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PaperYwy = api;
 })(typeof window !== 'undefined' ? window : globalThis);

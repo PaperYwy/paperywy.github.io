@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#check">跳到检测</a>
@@ -56,14 +56,14 @@
     <div class="score-card">
       <div class="score">
         <h2 id="result-title" tabindex="-1">AI 率</h2>
-        <p class="num"><span id="num">0.0</span><span class="pct">%</span></p>
+        <p class="num"><span id="num">0</span><span class="pct">%</span></p>
       </div>
       <div class="scale-wrap">
         <div class="scale" id="scale" role="img">
           <div class="ticks" id="ticks"></div>
           <div class="needle-track" id="needle"><span class="needle"></span></div>
         </div>
-        <div class="labels" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div>
+        <div class="labels" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
         <p class="verdict" id="verdict"></p>
       </div>
     </div>
@@ -115,7 +115,7 @@
 </footer>
 
 <noscript><p class="noscript">检测需要在浏览器里运行 JavaScript，请先打开它。</p></noscript>
-<script src="rules.js" defer></script>
-<script src="app.js" defer></script>
+<script src="rules.js?v=2" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>
